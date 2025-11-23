@@ -1,0 +1,107 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg: #0c0c10;
+  --panel: rgba(23,18,26,0.6);
+  --text: #e8e6ee;
+  --muted: #AFA8B7;
+  --accent1: #9b6bff;
+  --accent2: #8e5eff;
+}
+
+[data-theme='light']{
+  --bg: #f7f7fb;
+  --panel: rgba(255,255,255,0.9);
+  --text: #0b1220;
+  --muted: #5a5a67;
+  --accent1: #6b46ff;
+  --accent2: #5b21ff;
+}
+
+html,body,#__next { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* hero gradient */
+.bg-gradient-zyxen {
+  background: radial-gradient(800px 400px at 50% 10%, rgba(155,107,255,0.06), transparent 10%),
+              linear-gradient(180deg, rgba(15,11,20,1) 0%, rgba(12,12,16,1) 100%);
+}
+
+/* panel look */
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* rounded input */
+.input {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+}
+
+/* button styles */
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(155,107,255,0.12);
+}
+
+/* subtle card animation */
+.card {
+  transition: transform 0.45s cubic-bezier(.2,.9,.2,1), box-shadow 0.45s;
+  transform-style: preserve-3d;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* custom cursor */
+.cursor {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  transition: transform 120ms ease, width 120ms ease, height 120ms ease, background 120ms;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  mix-blend-mode: difference;
+}
+
+/* large cursor on interactive */
+.cursor--big {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border: none;
+  mix-blend-mode: normal;
+  opacity: 0.95;
+}
+
+/* 3d tilt helper */
+.tilt {
+  perspective: 1200px;
+}
+.tilt-inner {
+  transition: transform 0.15s ease-out;
+  transform-origin: center;
+}
